@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ofta Privacy Policy</title>
+  <meta name="description" content="What you record in Ofta stays with you.">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <link rel="preload" href="../../assets/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+
+  <!-- 日间和夜间的颜色，跟首页一样。link 是正文里链接的颜色 -->
+  <style>
+    :root { color-scheme: light; --page: #f2f2f7; --card: #fff; --text: #1c1c1e; --muted: #676768; --link: #3f6fb5; --focus: #3f6fb5; }
+  </style>
+  <style media="(prefers-color-scheme: dark)">
+    :root { color-scheme: dark; --page: #141416; --card: #1f1f22; --text: #f1f1f4; --muted: #a3a3ac; --link: #a5c5f0; --focus: #a5c5f0; }
+  </style>
+  <script>
+    // 首页上选过日间或夜间的，这里也一样
+    try {
+      const chosen = localStorage.getItem('ofta-theme')
+      if (chosen) for (const item of document.querySelectorAll('[media]')) {
+        item.setAttribute('media', item.getAttribute('media').includes(chosen) ? 'all' : 'not all')
+      }
+    } catch {}
+  </script>
+</head>
+<body>
+<!-- App 里“设置 › 关于 Ofta”和会员页会打开这一页，App Store Connect 里填的也是它，所以地址不要改。
+     App 做的事变了（联网、权限、同步），这里要跟着改，日期也要改。 -->
+<main class="policy">
+
+  <a class="home" href="../../en/"><img src="../../assets/icon.svg" width="34" height="34" alt="">Ofta</a>
+
+  <h1>Privacy Policy</h1>
+  <p class="date">Last updated December 27, 2026</p>
+
+  <p>Ofta is made by Ordning Studio (“we”). This policy covers the Ofta app for iPhone, iPad and Apple Watch, and this website.</p>
+
+  <ul class="summary">
+    <li>What you record in Ofta stays on your devices. We never receive it.</li>
+    <li>No account, no ads, no analytics, no tracking.</li>
+    <li>iCloud sync is optional and off until you turn it on. The Health group and supplements are never synced.</li>
+  </ul>
+
+  <h2>What you record</h2>
+  <p>Your trackers, entries, notes, amounts, goals and reminders are saved in the app on your device. Some of them may be about your health, such as weight, workouts, your period or supplements. We run no server and have no copy of any of this, so we can’t see it, use it, sell it or pass it on.</p>
+  <p>If you use Ofta on Apple Watch, your iPhone and your watch share this data over Apple’s own connection between the two. It never reaches us.</p>
+
+  <h2>Access you can allow</h2>
+  <p>iOS asks you before Ofta can use any of the following. The app works without them, and you can change your mind at any time in the iOS settings.</p>
+  <ul>
+    <li><b>Apple Health.</b> Ofta reads one kind of data, sleep: when you fell asleep, when you woke up and how long you were awake in between. It uses this only to fill in your Sleep tracker. It never writes to Apple Health. The Sleep tracker is left out of iCloud sync, and this data is never used for advertising or given to anyone.</li>
+    <li><b>Calendar.</b> Ofta reads the events in your Apple calendars to show them next to your entries. It doesn’t save, change or send them.</li>
+    <li><b>Photos.</b> Ofta can add a picture you made in the app to your library. It can’t see your photos.</li>
+    <li><b>Notifications.</b> Your device creates the reminders itself. They don’t pass through any server.</li>
+    <li><b>Face ID and Touch ID.</b> If you turn on App lock, iOS checks that it’s you and tells Ofta only yes or no. Ofta never gets your face or fingerprint data.</li>
+  </ul>
+
+  <h2>When data leaves your device</h2>
+  <ul>
+    <li><b>iCloud sync.</b> If you turn it on, your trackers, entries, groups and templates are stored in your private iCloud database so that your other devices can show them. The content is encrypted before it is uploaded, and we have no access to it. Apple’s <a href="https://www.apple.com/legal/privacy/">privacy policy</a> applies to iCloud.</li>
+    <li><b>Health stays out of iCloud sync.</b> The Health group, supplements, and trackers named Water, Sleep, Exercise, Gym, Weight, Meditation or Period are not synced, with everything you record in them. Ofta goes by the group and the name, so put any other health tracker in the Health group to keep it on your device.</li>
+    <li><b>Exchange rates.</b> If you use more than one currency, Ofta downloads public exchange rates from <a href="https://frankfurter.dev/">Frankfurter</a>. The request contains a fixed list of currencies and the dates needed, never your amounts, names or notes. As with any website, the service can see your IP address.</li>
+    <li><b>Purchases.</b> You buy a membership from Apple, through the App Store. Apple handles the payment and tells the app whether your membership is active. We don’t receive your name, address or card details.</li>
+    <li><b>Files you make.</b> Backups, CSV files, pictures and PDFs are created on your device and can contain any of your entries, including sleep. They go only where you save or send them.</li>
+    <li><b>Backups of your iPhone.</b> If you back up your device with iCloud or a computer, Ofta’s data can be part of that backup, like the data of other apps.</li>
+    <li><b>Crash reports.</b> If you chose to share analytics with app developers in the iOS settings, or if you use a TestFlight beta, Apple may send us crash reports and usage numbers. They don’t contain what you recorded. With TestFlight, we also get the feedback you send.</li>
+    <li><b>E-mail.</b> If you write to us, we use your address and your message only to help you. We delete them when you ask us to.</li>
+  </ul>
+
+  <h2>Keeping and deleting data</h2>
+  <p>Your data stays on your device until you delete it. You can delete single entries and trackers, or everything at once under Settings › Backup and restore › Delete all data. While iCloud sync is on, this also deletes the synced data in iCloud and on your other devices. What isn’t synced, such as the Health group, has to be deleted on each device. Deleting the app removes its data from the device.</p>
+  <p>Turning off iCloud sync keeps what is already in iCloud. You can delete that in the iOS settings, under your name › iCloud › Storage.</p>
+  <p>To withdraw access to Apple Health, open Settings › Privacy &amp; Security › Health › Ofta.</p>
+
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you may have the right to see, correct, export or delete personal data that a company holds about you. We hold none of what you record in Ofta. If you have written to us, you can ask for a copy of our e-mails or have them deleted. In the EU, you can also contact your data protection authority.</p>
+
+  <h2>Children</h2>
+  <p>Ofta isn’t made for children, and we don’t knowingly collect personal data from them.</p>
+
+  <h2>This website</h2>
+  <p>This website has no cookies and no analytics. If you switch between light and dark, your browser remembers it, and nothing is sent to us. The site is hosted on GitHub Pages, and GitHub logs visitors’ IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version appears here with a new date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy? Write to <a href="mailto:ordningstudio@gmail.com">ordningstudio@gmail.com</a>.</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,428 @@
+/* 圆角和字体跟 App 一样。颜色在每个页面自己的 <head> 里，日间、夜间各一份 */
+
+@font-face {
+  font-family: Poppins;
+  src: url(assets/poppins-bold.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* iPhone 和 iPad：跟着系统的文字大小 */
+@supports (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  /* 苹方写在最前面：iOS 模拟器里先写 -apple-system，中文会变成方框 */
+  font-family: "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+}
+
+body:lang(en) { font-family: -apple-system, "Segoe UI", sans-serif; }
+
+main {
+  position: relative;
+  display: grid;
+  gap: 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 20px 56px;
+}
+
+/* 右上角：换语言，换日间 / 夜间 */
+
+.tools {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.lang {
+  position: relative;
+  color: var(--muted);
+}
+
+/* 字不能小于 16，不然 iPhone 上点一下，整个页面会放大 */
+.lang select {
+  display: block;
+  height: 38px;
+  padding: 0 32px 0 12px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--card);
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  appearance: none;
+  field-sizing: content;  /* 只留选中的那种语言的宽度 */
+  cursor: pointer;
+}
+
+/* 触摸屏上点一下，iPhone 也会画出给键盘用的蓝框，这里不要 */
+@media (hover: none) { .lang select { outline: none; } }
+
+.lang svg {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* 日间 / 夜间的开关，样子跟 App 里的“周 月 年”一样 */
+
+.theme {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme[hidden] { display: none; }
+
+/* 蓝色的一块，停在选中的图标下面 */
+.theme::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  transition: transform .2s;
+}
+
+.theme[aria-checked="true"]::before { transform: translateX(32px); }
+
+/* 能点的范围比看得见的大一圈 */
+.theme::after { content: ""; position: absolute; inset: -4px; }
+
+.theme svg {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme[aria-checked="false"] svg:first-of-type,
+.theme[aria-checked="true"] svg:last-of-type { color: var(--on-accent); }
+
+/* 名字、一句话、按钮，旁边是演示 */
+
+.hero {
+  display: grid;
+  gap: 44px;
+  justify-items: center;
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.icon { border-radius: 22.5%; background: var(--icon); }
+.icon .sky { fill: var(--sky); }
+.icon .coral { fill: var(--coral); }
+.icon .sand { fill: var(--sand); }
+.icon .done { fill: var(--done); }
+
+.icon .tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 46;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h1 {
+  margin-top: 20px;
+  font: 700 min(3.25rem, 17vw)/1.15 Poppins, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.lead {
+  margin-top: 8px;
+  font-size: min(1.375rem, 10.8vw);
+  font-weight: 500;
+}
+
+/* 放不下时在 <wbr> 的地方换行，不从词中间断开 */
+.lead, .note, h2, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 20rem;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: .5rem 16px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s, opacity .15s;
+}
+
+.button:active { transform: scale(.97); opacity: .85; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+/* 点了按钮才出现，页面不跳动 */
+.soon { display: none; color: var(--text); scroll-margin-top: 100vh; }
+.soon:target { display: block; }
+.soon:target + .note { display: none; }
+
+.devices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+}
+
+/* 图标跟着字的大小变 */
+.devices svg {
+  height: 1.375em;
+  margin-right: .15em;
+  vertical-align: -.34em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.demo {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+/* 视频还没取到的时候，框里垫着第一帧，图在 index.html 里。
+   垫在框上，不垫在 video 上：Safari 取视频的时候，有时不画 video 自己的背景 */
+.phone {
+  width: min(300px, 76vw);
+  border: 8px solid var(--frame);
+  border-radius: 52px;
+  background: center / cover padding-box;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phone video { aspect-ratio: 1206 / 2622; border-radius: 44px; }
+
+/* 看得见的圆是 28，能点的范围 44 */
+.toggle {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.toggle svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  padding: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  fill: var(--muted);
+}
+
+.toggle .play, .toggle.paused .pause { display: none; }
+.toggle.paused .play { display: inline; }
+
+/* 两个特点：窄的屏幕一上一下，宽的并排 */
+
+.features {
+  display: grid;
+  gap: 10px;
+}
+
+.features article {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 28px;
+  background: var(--card);
+  text-align: center;
+}
+
+h2 {
+  margin: 8px 0 16px;
+  font-size: min(1.5rem, 11.2vw);
+  line-height: 1.35;
+}
+
+.clip {
+  position: relative;
+  margin-top: auto;
+  border-radius: 16px;
+  background: center / cover;
+}
+
+.clip video { aspect-ratio: 804 / 1140; border-radius: 16px; }
+
+/* 整段短片都能点。平时不露出按钮，停着的时候才有 */
+.clip .toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+}
+
+.clip .toggle svg {
+  width: 56px;
+  height: 56px;
+  padding: 17px;
+  background: rgb(80 80 85 / .75);
+  fill: #fff;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.clip .toggle.paused svg, .clip .toggle:focus-visible svg { opacity: 1; }
+@media (hover: hover) { .clip .toggle:hover svg { opacity: 1; } }
+
+/* 截图：窄的屏幕左右滑，宽的一排四张 */
+
+.shots {
+  display: flex;
+  gap: 10px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 20px;
+}
+
+.shots figure {
+  flex: 0 0 min(280px, 76vw);
+  padding: 12px;
+  border-radius: 28px;
+  background: var(--card);
+  scroll-snap-align: start;
+}
+
+.shots figcaption {
+  margin: 4px 0 12px;
+  font-size: min(1.0625rem, 10.4vw);
+  font-weight: 600;
+  text-align: center;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* 最下面：写信给我们，隐私政策 */
+
+footer {
+  display: flex;
+  justify-content: center;
+  gap: 8px 28px;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+footer a { padding: 8px 0; color: inherit; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* 隐私政策：一页文字 */
+
+.policy {
+  display: block;
+  max-width: 44rem;
+  padding-top: 28px;
+  overflow-wrap: break-word;
+}
+
+.policy .home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font: 700 1.125rem/1 Poppins, sans-serif;
+  text-decoration: none;
+}
+
+.policy h1 { margin-top: 32px; font-size: min(2.25rem, 10vw); }
+.policy h2 { margin: 36px 0 0; font-size: 1.25rem; word-break: normal; }
+.policy p, .policy li { margin-top: 12px; line-height: 1.6; }
+.policy ul { padding-left: 1.25em; }
+.policy .date { margin-top: 4px; color: var(--muted); }
+.policy .summary { margin-top: 24px; padding: 8px 20px 20px 2.25rem; border-radius: 28px; background: var(--card); font-weight: 500; }
+.policy p a, .policy li a { color: var(--link); }
+
+@media (min-width: 800px) {
+  main { gap: 72px; padding: 64px 32px 80px; }
+
+  .policy { padding-top: 40px; }
+  .tools { right: 32px; }
+  .hero, .features { grid-template-columns: 1fr 1fr; }
+  .hero { align-items: center; }
+  .intro { justify-items: start; text-align: left; }
+  .devices { justify-content: start; }
+  h1 { font-size: 4.5rem; }
+  .lead { font-size: 1.625rem; }
+  .button { width: auto; padding-inline: 44px; }
+
+  .shots { margin: 0 -32px; padding: 0 32px; scroll-padding: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media (min-width: 1080px) {
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; }
+}
