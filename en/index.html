@@ -129,21 +129,81 @@
     </div>
   </section>
 
+  <!-- 首页的几张卡片，从 App 里截下来的 -->
+  <ul class="tiles" aria-label="Things to track">
+    <li>
+      <picture>
+        <source srcset="../assets/en/tile-morning-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-morning-light.webp" width="346" height="336" loading="lazy" alt="Cleanser, serum, cream and sunscreen, all four done.">
+      </picture>
+      AM skincare
+    </li>
+    <li>
+      <picture>
+        <source srcset="../assets/en/tile-evening-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-evening-light.webp" width="346" height="336" loading="lazy" alt="Makeup remover, cleanser, serum and cream, not done yet.">
+      </picture>
+      PM skincare
+    </li>
+    <li>
+      <picture>
+        <source srcset="../assets/en/tile-call-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-call-light.webp" width="346" height="336" loading="lazy" alt="12 days ago, 5 days overdue.">
+      </picture>
+      Call home
+    </li>
+    <li class="wide">
+      <picture>
+        <source srcset="../assets/en/tile-gym-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-gym-light.webp" width="728" height="336" loading="lazy" alt="Protein and creatine done, electrolytes and fish oil still to go.">
+      </picture>
+      Gym stack
+    </li>
+    <li>
+      <picture>
+        <source srcset="../assets/en/tile-tea-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-tea-light.webp" width="346" height="336" loading="lazy" alt="9 this month with a limit of 8, so the number is red.">
+      </picture>
+      Bubble tea
+    </li>
+    <li>
+      <picture>
+        <source srcset="../assets/en/tile-dentist-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-dentist-light.webp" width="346" height="336" loading="lazy" alt="171 days ago.">
+      </picture>
+      Dentist
+    </li>
+    <li class="wide">
+      <picture>
+        <source srcset="../assets/en/tile-leaving-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/tile-leaving-light.webp" width="728" height="336" loading="lazy" alt="Stove off, lights off, AC off, door locked: all done.">
+      </picture>
+      Leaving home
+    </li>
+  </ul>
+
   <!-- poster 写成空的，没有脚本的时候 Chrome 才不会垫一块黑的 -->
   <section class="features" aria-label="Features">
     <article>
-      <h2>Drag any card on Home</h2>
-      <div class="clip" style="--light: url(../assets/en/drag-light.webp); --dark: url(../assets/en/drag-dark.webp)">
+      <h2>In bed by&nbsp;12, 30&nbsp;days straight</h2>
+      <div class="clip" style="--light: url(../assets/en/bedtime-light.webp); --dark: url(../assets/en/bedtime-dark.webp)">
         <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1140"
-               aria-label="Clip: touch and hold Reading and drag it to the front while the other cards make room, then drag the whole Supplements card to the top.">
-          <source src="../assets/en/drag-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
-          <source src="../assets/en/drag-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
-          <source src="../assets/en/drag-light.mp4" type="video/mp4">
+               aria-label="Clip: check off In bed by 12. A moon fills the page, the number counts from 1 to 30 days, and 30 squares fill in below it.">
+          <source src="../assets/en/bedtime-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
+          <source src="../assets/en/bedtime-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+          <source src="../assets/en/bedtime-light.mp4" type="video/mp4">
         </video>
       </div>
     </article>
     <article>
-      <h2>Subscriptions, added up</h2>
+      <h2>Log it ahead, and&nbsp;it’s&nbsp;a&nbsp;to&#8209;do</h2>
+      <picture>
+        <source srcset="../assets/en/dental-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/dental-light.webp" width="804" height="1140" loading="lazy" alt="Dentist: the last visit was 171 days ago. The one logged for Saturday at 10:00 AM is listed under To-dos, ready to check off.">
+      </picture>
+    </article>
+    <article>
+      <h2>Subscriptions, added&nbsp;up</h2>
       <div class="clip" style="--light: url(../assets/en/subscriptions-light.webp); --dark: url(../assets/en/subscriptions-dark.webp)">
         <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1140"
                aria-label="Clip: add a news subscription for $120 a year and see right away that it is $10 a month. After saving, the monthly total goes from $18 to $28 and the yearly total from $216 to $336.">
@@ -164,10 +224,10 @@
       </picture>
     </figure>
     <figure>
-      <figcaption>See your days at a glance</figcaption>
+      <figcaption>See it all on one page</figcaption>
       <picture>
-        <source srcset="../assets/en/statistics-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="../assets/en/statistics-light.webp" width="780" height="1696" loading="lazy" alt="Statistics: a month calendar where days with more entries are darker. Below, one row per tracker shows the days it was logged.">
+        <source srcset="../assets/en/views-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/views-light.webp" width="780" height="1696" loading="lazy" alt="Views: calendar, reminders, statistics, to-dos, subscriptions and spending on one page.">
       </picture>
     </figure>
     <figure>

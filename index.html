@@ -129,18 +129,78 @@
     </div>
   </section>
 
+  <!-- 首页的几张卡片，从 App 里截下来的 -->
+  <ul class="tiles" aria-label="可以记的事">
+    <li>
+      <picture>
+        <source srcset="assets/tile-morning-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-morning-light.webp" width="346" height="336" loading="lazy" alt="洁面、精华、面霜、防晒，四样都点过了。">
+      </picture>
+      日间护肤
+    </li>
+    <li>
+      <picture>
+        <source srcset="assets/tile-evening-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-evening-light.webp" width="346" height="336" loading="lazy" alt="卸妆、洁面、精华、面霜，还没点。">
+      </picture>
+      夜间护肤
+    </li>
+    <li>
+      <picture>
+        <source srcset="assets/tile-call-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-call-light.webp" width="346" height="336" loading="lazy" alt="12 天前，超期 5 天。">
+      </picture>
+      打电话回家
+    </li>
+    <li class="wide">
+      <picture>
+        <source srcset="assets/tile-gym-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-gym-light.webp" width="728" height="336" loading="lazy" alt="蛋白粉、肌酸点过了，电解质、鱼油还没点。">
+      </picture>
+      健身补给
+    </li>
+    <li>
+      <picture>
+        <source srcset="assets/tile-tea-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-tea-light.webp" width="346" height="336" loading="lazy" alt="本月喝了 9 次，上限 8 次，数字变红了。">
+      </picture>
+      奶茶
+    </li>
+    <li>
+      <picture>
+        <source srcset="assets/tile-dentist-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-dentist-light.webp" width="346" height="336" loading="lazy" alt="171 天前。">
+      </picture>
+      洗牙
+    </li>
+    <li class="wide">
+      <picture>
+        <source srcset="assets/tile-leaving-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/tile-leaving-light.webp" width="728" height="336" loading="lazy" alt="关火、关灯、关空调、锁门，都点过了。">
+      </picture>
+      出门前
+    </li>
+  </ul>
+
   <!-- poster 写成空的，没有脚本的时候 Chrome 才不会垫一块黑的 -->
   <section class="features" aria-label="特点">
     <article>
-      <h2>首页的每张卡片<wbr>都能拖动</h2>
-      <div class="clip" style="--light: url(assets/drag-light.webp); --dark: url(assets/drag-dark.webp)">
+      <h2>12&nbsp;点前睡，<wbr>连续&nbsp;30&nbsp;天</h2>
+      <div class="clip" style="--light: url(assets/bedtime-light.webp); --dark: url(assets/bedtime-dark.webp)">
         <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1140"
-               aria-label="短片：长按“阅读”，拖到最前面，别的卡片一路让开；再把整张“补剂”拖到最上面。">
-          <source src="assets/drag-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
-          <source src="assets/drag-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
-          <source src="assets/drag-light.mp4" type="video/mp4">
+               aria-label="短片：给“12 点前睡”打勾，整页变成一个月亮，数字从 1 天一直数到 30 天，下面 30 个格子跟着填满。">
+          <source src="assets/bedtime-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
+          <source src="assets/bedtime-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+          <source src="assets/bedtime-light.mp4" type="video/mp4">
         </video>
       </div>
+    </article>
+    <article>
+      <h2>记在以后，<wbr>就是待办</h2>
+      <picture>
+        <source srcset="assets/dental-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/dental-light.webp" width="804" height="1140" loading="lazy" alt="洗牙：上次是 171 天前；记在周六 10:00 的那一次，列在“待办”下面，做完打勾。">
+      </picture>
     </article>
     <article>
       <h2>订阅花费<wbr>自动计算</h2>
@@ -164,10 +224,10 @@
       </picture>
     </figure>
     <figure>
-      <figcaption>哪天记过，<wbr>一看就知道</figcaption>
+      <figcaption>所有记录，<wbr>一页看完</figcaption>
       <picture>
-        <source srcset="assets/statistics-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="assets/statistics-light.webp" width="780" height="1696" loading="lazy" alt="统计：一张月历，颜色越深的日子记得越多；下面每件事一行，看得出哪几天做过。">
+        <source srcset="assets/views-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/views-light.webp" width="780" height="1696" loading="lazy" alt="视图：日历、提醒、统计、待办、订阅和花费，都在一页上。">
       </picture>
     </figure>
     <figure>

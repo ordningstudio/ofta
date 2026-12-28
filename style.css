@@ -275,7 +275,32 @@ video {
 .toggle .play, .toggle.paused .pause { display: none; }
 .toggle.paused .play { display: inline; }
 
-/* 两个特点：窄的屏幕一上一下，宽的并排 */
+/* 首页的几张卡片。大小和间距跟 App 里一样：一格宽 346，隔 36，宽的占两格 */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 3.24%;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: min(.875rem, 4.2vw);
+  font-weight: 500;
+  text-align: center;
+}
+
+.tiles .wide { grid-column: span 2; }
+
+.tiles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+/* 三个特点：窄的屏幕从上往下，宽的并排 */
 
 .features {
   display: grid;
@@ -283,8 +308,8 @@ video {
 }
 
 .features article {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 1fr auto;
   padding: 12px;
   border-radius: 28px;
   background: var(--card);
@@ -292,14 +317,22 @@ video {
 }
 
 h2 {
+  align-self: center;
   margin: 8px 0 16px;
   font-size: min(1.5rem, 11.2vw);
   line-height: 1.35;
+  text-wrap: balance;
+}
+
+.features img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
 }
 
 .clip {
   position: relative;
-  margin-top: auto;
   border-radius: 16px;
   background: center / cover;
 }
@@ -408,7 +441,9 @@ footer a:hover { text-decoration: underline; }
 
   .policy { padding-top: 40px; }
   .tools { right: 32px; }
-  .hero, .features { grid-template-columns: 1fr 1fr; }
+  .hero { grid-template-columns: 1fr 1fr; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .features h2 { font-size: 1.25rem; }
   .hero { align-items: center; }
   .intro { justify-items: start; text-align: left; }
   .devices { justify-content: start; }
@@ -423,6 +458,8 @@ footer a:hover { text-decoration: underline; }
   * { transition: none !important; }
 }
 
+/* 九格正好一排 */
 @media (min-width: 1080px) {
+  .tiles { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: 1.06%; max-width: none; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; }
 }
