@@ -204,11 +204,6 @@ h1 {
   font-size: .9375rem;
 }
 
-/* 点了按钮才出现，页面不跳动 */
-.soon { display: none; color: var(--text); scroll-margin-top: 100vh; }
-.soon:target { display: block; }
-.soon:target + .note { display: none; }
-
 .devices {
   display: flex;
   flex-wrap: wrap;
